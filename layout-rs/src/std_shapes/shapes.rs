@@ -12,13 +12,13 @@ use crate::std_shapes::render::get_shape_size;
 const PADDING: f64 = 60.;
 const CONN_PADDING: f64 = 10.;
 
-#[derive(Debug, Copy, Clone)]
+#[derive(Debug, Copy, Clone, PartialEq)]
 pub enum LineEndKind {
     None,
     Arrow,
 }
 
-#[derive(Debug, Clone)]
+#[derive(Debug, Clone, PartialEq)]
 pub enum RecordDef {
     // Label, port:
     Text(String, Option<String>),
@@ -35,7 +35,7 @@ impl RecordDef {
     }
 }
 
-#[derive(Debug, Clone)]
+#[derive(Debug, Clone, PartialEq)]
 pub enum ShapeKind {
     None,
     Box(String),
@@ -66,7 +66,7 @@ impl ShapeKind {
     }
 }
 
-#[derive(Clone, Debug)]
+#[derive(Clone, Debug, PartialEq)]
 pub struct Element {
     pub shape: ShapeKind,
     pub pos: Position,
@@ -134,9 +134,29 @@ impl Element {
     pub fn move_to(&mut self, to: Point) {
         self.pos.move_to(to)
     }
+
+    /// Get the label of the shape, if any.
+    pub fn label(&self) -> Option<&str> {
+        match &self.shape {
+            ShapeKind::Box(label)
+            | ShapeKind::Circle(label)
+            | ShapeKind::DoubleCircle(label) => Some(label.as_str()),
+            ShapeKind::Record(rec) => Some(match rec {
+                RecordDef::Text(label, _) => label.as_str(),
+                _ => "",
+            }),
+            ShapeKind::Connector(Some(label)) => Some(label.as_str()),
+            _ => None,
+        }
+    }
+
+    /// Get the name/properties of the shape, if any.
+    pub fn name(&self) -> Option<&str> {
+        self.properties.as_deref()
+    }
 }
 
-#[derive(Debug, Clone)]
+#[derive(Debug, Clone, PartialEq)]
 pub struct Arrow {
     pub start: LineEndKind,
     pub end: LineEndKind,
@@ -198,6 +218,7 @@ impl Arrow {
         }
     }
 
+    #[allow(clippy::too_many_arguments)]
     pub fn with_properties(
         start: LineEndKind,
         end: LineEndKind,

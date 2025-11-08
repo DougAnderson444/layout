@@ -376,7 +376,7 @@ pub fn weighted_median(vec: &[f64]) -> f64 {
 ///  |                ^---|--- the size of the shape.
 ///  |____________________| <----- size + halo.
 ///
-#[derive(Debug, Clone, Copy)]
+#[derive(Debug, Clone, Copy, PartialEq)]
 pub struct Position {
     middle: Point, // The middle of the shape, in absolute coordinates.
     size: Point,   // Height and width of the shape.
@@ -431,6 +431,11 @@ impl Position {
         self.middle
     }
 
+    /// Returns the size of the shape. Include the halo if
+    /// with_halo is set.
+    ///
+    /// A halo is an extra space around the shape where no other shapes
+    /// can be placed.
     pub fn size(&self, with_halo: bool) -> Point {
         if with_halo {
             self.size.add(self.halo)

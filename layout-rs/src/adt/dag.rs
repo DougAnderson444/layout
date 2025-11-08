@@ -7,7 +7,7 @@
 use std::cmp;
 
 /// The Ranked-DAG data structure.
-#[derive(Debug)]
+#[derive(Debug, Clone, PartialEq)]
 pub struct DAG {
     /// A list of nodes in the dag.
     nodes: Vec<Node>,
@@ -43,7 +43,7 @@ impl From<usize> for NodeHandle {
     }
 }
 
-#[derive(Debug)]
+#[derive(Clone, Debug, PartialEq)]
 struct Node {
     // Points to other edges.
     successors: Vec<NodeHandle>,

@@ -2,7 +2,7 @@
 
 use crate::core::color::Color;
 
-#[derive(Debug, Copy, Clone)]
+#[derive(Debug, Copy, Clone, PartialEq)]
 pub enum LineStyleKind {
     Normal,
     Dashed,
@@ -10,7 +10,7 @@ pub enum LineStyleKind {
     None,
 }
 
-#[derive(Clone, Debug)]
+#[derive(Clone, Debug, PartialEq)]
 pub struct StyleAttr {
     pub line_color: Color,
     pub line_width: usize,

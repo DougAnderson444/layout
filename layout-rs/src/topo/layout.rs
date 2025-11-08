@@ -22,7 +22,7 @@ use std::vec;
 
 use super::placer::Placer;
 
-#[derive(Debug)]
+#[derive(Debug, Clone, PartialEq)]
 pub struct VisualGraph {
     // Holds all of the elements in the graph.
     nodes: Vec<Element>,

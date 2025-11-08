@@ -562,7 +562,7 @@ static KNOWN_COLORS: [(&str, u32); 559] = [
     ("yellowgreen", 0x9acd32),
 ];
 
-#[derive(Debug, Clone, Copy)]
+#[derive(Debug, Clone, Copy, PartialEq)]
 pub struct Color {
     // Color in the format RGBA
     color: u32,
