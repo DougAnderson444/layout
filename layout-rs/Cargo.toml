@@ -1,0 +1,17 @@
+[package]
+name = "layout-rs"
+authors.workspace = true
+edition.workspace = true
+description.workspace = true
+keywords.workspace = true
+license.workspace = true
+readme.workspace = true
+repository.workspace = true
+version.workspace = true
+rust-version.workspace = true
+
+[features]
+log = ["dep:log"]
+
+[dependencies]
+log = { version = "0.4.17", optional = true }

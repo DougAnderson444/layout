@@ -8,10 +8,10 @@ extern crate log;
 use clap::{Arg, ArgAction, Command};
 use gv::parser::DotParser;
 use gv::GraphBuilder;
-use layout::backends::svg::SVGWriter;
-use layout::core::utils::save_to_file;
-use layout::gv;
-use layout::topo::layout::VisualGraph;
+use layout_rs::backends::svg::SVGWriter;
+use layout_rs::core::utils::save_to_file;
+use layout_rs::gv;
+use layout_rs::topo::layout::VisualGraph;
 use std::fs;
 
 struct CLIOptions {
