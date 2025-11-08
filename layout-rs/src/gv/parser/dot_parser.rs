@@ -1,3 +1,4 @@
+//! Parser for the DOT language.
 use super::ast;
 use super::lexer::Lexer;
 use super::lexer::Token;
